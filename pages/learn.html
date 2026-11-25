@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet"  href="../style/home.css">
+</head>
+<body>
+    <!-- LEARN MORE: ABOUT -->
+<section id="About">
+  <div class="container about">
+    <div class="collage reveal">
+      <div class="img one">🏋️</div>
+      <div class="img two">🔥</div>
+      <div class="badge"><b>10+</b><span>Years of Excellence</span></div>
+    </div>
+ 
+    <div class="reveal">
+      <div class="eyebrow">About AlphaStrength</div>
+      <h2>More Than A Gym. <span>A Lifestyle.</span></h2>
+      <p class="lead">We built AlphaStrength for people who are serious about change. Whether you're lifting your first weight or chasing a personal best, our coaches design the plan and our community keeps you showing up.</p>
+ 
+      <div class="points">
+        <div class="point"><div class="ico">🎯</div><div><h4>Goal-Driven Programs</h4><p>Every member starts with a free assessment and a custom plan.</p></div></div>
+        <div class="point"><div class="ico">👥</div><div><h4>Certified Expert Coaches</h4><p>Hands-on guidance for technique, safety and steady progress.</p></div></div>
+        <div class="point"><div class="ico">⚙️</div><div><h4>Premium Equipment</h4><p>Modern machines and free weights, cleaned and serviced daily.</p></div></div>
+      </div>
+ 
+      <a href="#Contact" class="btn">Book A Free Tour</a>
+    </div>
+  </div>
+</section>
+ 
+<!-- STATS -->
+<div class="stats">
+  <div class="container row">
+    <div class="reveal"><b><span data-count="3500">0</span><i>+</i></b><span>Active Members</span></div>
+    <div class="reveal"><b><span data-count="25">0</span><i>+</i></b><span>Expert Trainers</span></div>
+    <div class="reveal"><b><span data-count="60">0</span><i>+</i></b><span>Weekly Classes</span></div>
+    <div class="reveal"><b><span data-count="24">0</span><i>/7</i></b><span>Open Access</span></div>
+  </div>
+</div>
+ 
+<!-- SERVICES -->
+<section id="Services">
+  <div class="container">
+    <div class="head reveal">
+      <div class="eyebrow">What We Offer</div>
+      <h2>Training Built <span>Around You</span></h2>
+      <p class="lead">Choose the path that fits your goals. Every option is backed by coaching, community and results.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal"><div class="ico">💪</div><h3>Strength Training</h3><p>Progressive lifting programs to build muscle, power and confidence.</p><a href="#">Learn more →</a></div>
+      <div class="card reveal"><div class="ico">⚡</div><h3>HIIT &amp; Conditioning</h3><p>High-energy sessions that torch calories and boost endurance.</p><a href="#">Learn more →</a></div>
+      <div class="card reveal"><div class="ico">🧑‍🏫</div><h3>Personal Training</h3><p>One-on-one coaching with a plan, accountability and tracking.</p><a href="#">Learn more →</a></div>
+      <div class="card reveal"><div class="ico">🥗</div><h3>Nutrition Coaching</h3><p>Practical meal plans that support your training and lifestyle.</p><a href="#">Learn more →</a></div>
+    </div>
+  </div>
+</section>
+ <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const targets = [
+    { selector: ".container.about .img.one", effect: "left", delay: 150 },
+    { selector: ".container.about .img.two", effect: "left", delay: 150 },
+    { selector: ".container.about .badge > b", effect: "up", delay: 50 },
+    { selector: ".container.about .badge > span", effect: "right", delay: 70 },
+    { selector: ".reveal .eyebrow", effect: "up", delay: 50 },
+    { selector: ".reveal h2", effect: "left", delay: 10 },
+    { selector: ".reveal span", effect: "right", delay: 50 },
+    { selector: ".reveal .lead", effect: "up", delay: 50 },
+    { selector: ".card h3", effect: "up", delay: 50 },
+    { selector: ".card p", effect: "left", delay: 50 }
+  ];
+
+  // Injecting CSS
+  const css = document.createElement("style");
+  css.textContent = `
+    .sr-hidden { opacity: 0; }
+
+    .reveal-left  { animation: revealLeft 0.8s ease both; }
+    .reveal-up    { animation: revealUp 0.8s ease both; }
+    .reveal-right { animation: revealRight 0.8s ease both; }
+
+    @keyframes revealLeft {
+      from { opacity: 0; transform: translateX(-30px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes revealUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes revealRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sr-hidden { opacity: 1; }
+      .reveal-left, .reveal-up, .reveal-right { animation: none; }
+    }
+  `;
+  document.head.appendChild(css);
+
+  // Prepare elements: hide them and remember their effect and delay
+  targets.forEach(({ selector, effect, delay }) => {
+    document.querySelectorAll(selector).forEach((element, index) => {
+      element.classList.add("sr-hidden");
+      element.dataset.effect = effect;
+      element.style.animationDelay = `${delay + index * 100}ms`;
+    });
+  });
+
+  // Observe and reveal when scrolling into view
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        const element = entry.target;
+        element.classList.remove("sr-hidden");
+        element.classList.add(`reveal-${element.dataset.effect}`);
+        obs.unobserve(element); // animate only once
+      });
+    },
+    {
+      threshold: 0.15,
+      rootMargin: "0px 0px -40px 0px"
+    }
+  );
+
+  document.querySelectorAll(".sr-hidden").forEach((element) => {
+    observer.observe(element);
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auth Dashboard</title>
+  <link rel="stylesheet" href="../style/home.css" />
+  
+</head>
+<body>
+ 
+  <!-- ============ AUTH VIEW ============ -->
+  <main id="auth-view" class="auth-wrap">
+    <div class="auth-card">
+      <div class="brand">
+        <span class="logo">◆</span>
+        <h1>Welcome</h1>
+        <p class="muted" id="auth-subtitle">Sign in to continue to your dashboard</p>
+      </div>
+ 
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="login" role="tab">Log in</button>
+        <button class="tab" data-tab="signup" role="tab">Sign up</button>
+        <span class="tab-indicator"></span>
+      </div>
+ 
+      <!-- Login form -->
+      <form id="login-form" class="form" novalidate>
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email" />
+          <small class="error"></small>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="login-password" placeholder="Your password" autocomplete="current-password" />
+            <button type="button" class="toggle-pw" aria-label="Show password">Show</button>
+          </div>
+          <small class="error"></small>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="remember" /> Remember me
+        </label>
+        <p class="form-msg" id="login-msg" role="alert"></p>
+        <button type="submit" class="btn primary">Log in</button>
+      </form>
+ 
+      <!-- Signup form -->
+      <form id="signup-form" class="form hidden" novalidate>
+        <div class="field">
+          <label for="signup-name">Full name</label>
+          <input type="text" id="signup-name" placeholder="Jane Doe" autocomplete="name" />
+          <small class="error"></small>
+        </div>
+        <div class="field">
+          <label for="signup-email">Email</label>
+          <input type="email" id="signup-email" placeholder="you@example.com" autocomplete="email" />
+          <small class="error"></small>
+        </div>
+        <div class="field">
+          <label for="signup-password">Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="signup-password" placeholder="At least 8 characters" autocomplete="new-password" />
+            <button type="button" class="toggle-pw" aria-label="Show password">Show</button>
+          </div>
+          <div class="strength"><span id="strength-bar"></span></div>
+          <small class="error"></small>
+        </div>
+        <div class="field">
+          <label for="signup-confirm">Confirm password</label>
+          <input type="password" id="signup-confirm" placeholder="Repeat password" autocomplete="new-password" />
+          <small class="error"></small>
+        </div>
+        <p class="form-msg" id="signup-msg" role="alert"></p>
+        <button type="submit" class="btn primary">Create account</button>
+      </form>
+ 
+      <p class="demo-note">Demo only: accounts are stored in your browser's localStorage, not on a server.</p>
+    </div>
+  </main>
+ 
+  <!-- ============ DASHBOARD VIEW ============ -->
+  <div id="dashboard-view" class="dashboard hidden">
+    <aside class="sidebar">
+      <div class="side-brand"><span class="logo">◆</span> Acme</div>
+      <nav>
+        <a href="#" class="nav-link active" data-section="overview">Overview</a>
+        <a href="#" class="nav-link" data-section="analytics">Analytics</a>
+        <a href="#" class="nav-link" data-section="profile">Profile</a>
+      </nav>
+      <button id="logout-btn" class="btn ghost logout">Log out</button>
+    </aside>
+ 
+    <section class="content">
+      <header class="topbar">
+        <div>
+          <h2 id="greeting">Hello</h2>
+          <p class="muted" id="today"></p>
+        </div>
+        <div class="user-chip">
+          <span class="avatar" id="avatar">U</span>
+          <span id="user-name">User</span>
+        </div>
+      </header>
+ 
+      <!-- Overview -->
+      <div class="section" id="section-overview">
+        <div class="stats">
+          <div class="stat"><span class="muted">Total revenue</span><strong>$48,290</strong><em class="up">▲ 12.4%</em></div>
+          <div class="stat"><span class="muted">New users</span><strong>1,284</strong><em class="up">▲ 8.1%</em></div>
+          <div class="stat"><span class="muted">Active sessions</span><strong>532</strong><em class="down">▼ 2.3%</em></div>
+          <div class="stat"><span class="muted">Conversion</span><strong>3.9%</strong><em class="up">▲ 0.6%</em></div>
+        </div>
+ 
+        <div class="panel">
+          <h3>Recent activity</h3>
+          <table>
+            <thead><tr><th>User</th><th>Action</th><th>Status</th><th>Time</th></tr></thead>
+            <tbody>
+              <tr><td>Amara O.</td><td>Upgraded plan</td><td><span class="pill ok">Completed</span></td><td>2 min ago</td></tr>
+              <tr><td>Chidi N.</td><td>Requested refund</td><td><span class="pill wait">Pending</span></td><td>18 min ago</td></tr>
+              <tr><td>Lena K.</td><td>Created project</td><td><span class="pill ok">Completed</span></td><td>1 hr ago</td></tr>
+              <tr><td>Tunde A.</td><td>Failed payment</td><td><span class="pill bad">Failed</span></td><td>3 hr ago</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+ 
+      <!-- Analytics -->
+      <div class="section hidden" id="section-analytics">
+        <div class="panel">
+          <h3>Weekly visits</h3>
+          <div class="bars" id="bars"></div>
+        </div>
+      </div>
+ 
+      <!-- Profile -->
+      <div class="section hidden" id="section-profile">
+        <div class="panel">
+          <h3>Your profile</h3>
+          <dl class="profile">
+            <dt>Name</dt><dd id="p-name"></dd>
+            <dt>Email</dt><dd id="p-email"></dd>
+            <dt>Member since</dt><dd id="p-since"></dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </div>
+ 
+  <script >
+
+    "use strict";
+ 
+/*
+ * DEMO AUTH: users and sessions live in the browser (localStorage).
+ * This is fine for learning and prototypes, but real apps must authenticate
+ * on a server (hashed + salted passwords, HTTPS, secure session cookies).
+ */
+ 
+const USERS_KEY = "demo_users";
+const SESSION_KEY = "demo_session";
+ 
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+ 
+// ---------- Storage helpers ----------
+const getUsers = () => {
+  try { return JSON.parse(localStorage.getItem(USERS_KEY)) || []; }
+  catch { return []; }
+};
+const saveUsers = (users) => localStorage.setItem(USERS_KEY, JSON.stringify(users));
+ 
+const getSession = () => {
+  try {
+    return JSON.parse(sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY));
+  } catch { return null; }
+};
+const setSession = (email, remember) => {
+  const data = JSON.stringify({ email });
+  (remember ? localStorage : sessionStorage).setItem(SESSION_KEY, data);
+};
+const clearSession = () => {
+  localStorage.removeItem(SESSION_KEY);
+  sessionStorage.removeItem(SESSION_KEY);
+};
+ 
+// SHA-256 hash so we don't store plain-text passwords (still demo-grade only)
+async function hash(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+ 
+// ---------- Elements ----------
+const authView = $("#auth-view");
+const dashView = $("#dashboard-view");
+const loginForm = $("#login-form");
+const signupForm = $("#signup-form");
+const tabsEl = $(".tabs");
+ 
+// ---------- View switching ----------
+function showAuth() {
+  dashView.classList.add("hidden");
+  authView.classList.remove("hidden");
+}
+ 
+function showDashboard(user) {
+  authView.classList.add("hidden");
+  dashView.classList.remove("hidden");
+ 
+  const hour = new Date().getHours();
+  const part = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+  const first = user.name.split(" ")[0];
+ 
+  $("#greeting").textContent = `${part}, ${first}`;
+  $("#today").textContent = new Date().toLocaleDateString(undefined, {
+    weekday: "long", year: "numeric", month: "long", day: "numeric",
+  });
+  $("#user-name").textContent = user.name;
+  $("#avatar").textContent = user.name.charAt(0).toUpperCase();
+  $("#p-name").textContent = user.name;
+  $("#p-email").textContent = user.email;
+  $("#p-since").textContent = new Date(user.createdAt).toLocaleDateString();
+ 
+  goToSection("overview");
+}
+ 
+// ---------- Auth tabs ----------
+function switchTab(tab) {
+  const isLogin = tab === "login";
+  $$(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === tab));
+  tabsEl.classList.toggle("signup", !isLogin);
+  loginForm.classList.toggle("hidden", !isLogin);
+  signupForm.classList.toggle("hidden", isLogin);
+  $("#auth-subtitle").textContent = isLogin
+    ? "Sign in to continue to your dashboard"
+    : "Create an account to get started";
+  clearAllErrors();
+}
+$$(".tab").forEach((t) => t.addEventListener("click", () => switchTab(t.dataset.tab)));
+ 
+// ---------- Validation helpers ----------
+const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+ 
+function setError(input, message) {
+  const field = input.closest(".field");
+  field.classList.toggle("invalid", !!message);
+  $(".error", field).textContent = message || "";
+  return !message;
+}
+ 
+function clearAllErrors() {
+  $$(".field").forEach((f) => { f.classList.remove("invalid"); $(".error", f).textContent = ""; });
+  $$(".form-msg").forEach((m) => { m.textContent = ""; m.className = "form-msg"; });
+}
+ 
+function formMsg(el, text, type) {
+  el.textContent = text;
+  el.className = "form-msg " + (type || "");
+}
+ 
+// Show / hide password
+$$(".toggle-pw").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const input = $("input", btn.parentElement);
+    const show = input.type === "password";
+    input.type = show ? "text" : "password";
+    btn.textContent = show ? "Hide" : "Show";
+  });
+});
+ 
+// Password strength meter
+$("#signup-password").addEventListener("input", (e) => {
+  const v = e.target.value;
+  let score = 0;
+  if (v.length >= 8) score++;
+  if (/[A-Z]/.test(v) && /[a-z]/.test(v)) score++;
+  if (/\d/.test(v)) score++;
+  if (/[^A-Za-z0-9]/.test(v)) score++;
+  const bar = $("#strength-bar");
+  bar.style.width = (score / 4) * 100 + "%";
+  bar.style.background = ["#ff5d6c", "#ff5d6c", "#f5b942", "#2ecc8f", "#2ecc8f"][score];
+});
+ 
+// ---------- Signup ----------
+signupForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  clearAllErrors();
+ 
+  const nameI = $("#signup-name");
+  const emailI = $("#signup-email");
+  const pwI = $("#signup-password");
+  const confI = $("#signup-confirm");
+ 
+  const name = nameI.value.trim();
+  const email = emailI.value.trim().toLowerCase();
+  const pw = pwI.value;
+ 
+  const checks = [
+    setError(nameI, name.length < 2 ? "Please enter your full name." : ""),
+    setError(emailI, !emailOk(email) ? "Enter a valid email address." : ""),
+    setError(pwI, pw.length < 8 ? "Password must be at least 8 characters." : ""),
+    setError(confI, confI.value !== pw ? "Passwords do not match." : ""),
+  ];
+  if (checks.includes(false)) return;
+ 
+  const users = getUsers();
+  if (users.some((u) => u.email === email)) {
+    formMsg($("#signup-msg"), "An account with this email already exists.", "err");
+    return;
+  }
+ 
+  const btn = $("button[type=submit]", signupForm);
+  btn.disabled = true;
+ 
+  const user = { name, email, password: await hash(pw), createdAt: Date.now() };
+  users.push(user);
+  saveUsers(users);
+ 
+  formMsg($("#signup-msg"), "Account created! Signing you in…", "ok");
+  setSession(email, false);
+  setTimeout(() => {
+    btn.disabled = false;
+    signupForm.reset();
+    $("#strength-bar").style.width = "0";
+    showDashboard(user);
+  }, 700);
+});
+ 
+// ---------- Login ----------
+loginForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  clearAllErrors();
+ 
+  const emailI = $("#login-email");
+  const pwI = $("#login-password");
+  const email = emailI.value.trim().toLowerCase();
+  const pw = pwI.value;
+ 
+  const checks = [
+    setError(emailI, !emailOk(email) ? "Enter a valid email address." : ""),
+    setError(pwI, !pw ? "Enter your password." : ""),
+  ];
+  if (checks.includes(false)) return;
+ 
+  const btn = $("button[type=submit]", loginForm);
+  btn.disabled = true;
+ 
+  const user = getUsers().find((u) => u.email === email);
+  const ok = user && user.password === (await hash(pw));
+ 
+  btn.disabled = false;
+  if (!ok) {
+    formMsg($("#login-msg"), "Incorrect email or password.", "err");
+    return;
+  }
+ 
+  setSession(email, $("#remember").checked);
+  loginForm.reset();
+  showDashboard(user);
+});
+ 
+// ---------- Logout ----------
+$("#logout-btn").addEventListener("click", () => {
+  clearSession();
+  switchTab("login");
+  showAuth();
+});
+ 
+// ---------- Dashboard navigation ----------
+function goToSection(name) {
+  $$(".nav-link").forEach((l) => l.classList.toggle("active", l.dataset.section === name));
+  $$(".section").forEach((s) => s.classList.toggle("hidden", s.id !== "section-" + name));
+  if (name === "analytics") drawBars();
+}
+$$(".nav-link").forEach((l) =>
+  l.addEventListener("click", (e) => { e.preventDefault(); goToSection(l.dataset.section); })
+);
+ 
+// Simple animated bar chart
+function drawBars() {
+  const data = [["Mon", 62], ["Tue", 85], ["Wed", 48], ["Thu", 95], ["Fri", 74], ["Sat", 40], ["Sun", 55]];
+  const wrap = $("#bars");
+  wrap.innerHTML = data
+    .map(([d]) => `<div class="bar"><i></i><span>${d}</span></div>`)
+    .join("");
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() =>
+      $$(".bar i", wrap).forEach((el, i) => (el.style.height = data[i][1] + "%"))
+    )
+  );
+}
+ 
+// ---------- Init: restore session ----------
+(function init() {
+  const session = getSession();
+  const user = session && getUsers().find((u) => u.email === session.email);
+  user ? showDashboard(user) : showAuth();
+})();
+ 
+  </script>
+</body>
+</html>
+ 

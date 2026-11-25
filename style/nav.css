@@ -1,0 +1,152 @@
+
+:root {
+    --green: rgb(51, 113, 37);
+    --green-light: rgb(122, 206, 122);
+    --nav-height: 72px;
+    --logo-height: 700px;  /* change this one value to resize your logo */
+    --gutter: 40px;
+}
+ 
+/* Anchor links should not hide under the fixed mobile nav */
+#Home, #About, #Contact {
+    scroll-margin-top: var(--nav-height);
+}
+ 
+/* =====================================================
+   HERO + NAV  (desktop)
+   ===================================================== */
+.hero-section {
+    width: 100%;
+    height: 100vh;
+        background-image: linear-gradient(rgba(0,0,0,0.75) 0%,
+                                rgba(0,0,0,0.5) 50%,
+                                rgba(0,0,0,0.85) 100%), url(../asset/img/Man_doing_gym_workout_f441687c.gif);
+
+                            background-position: fixed;
+                            background-repeat: no-repeat;
+                            background-size: cover;
+                            
+    display: flex;
+}
+ 
+.hero-section > .nav {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    padding: 20px var(--gutter) 0;
+}
+ 
+.hero-section > .nav > .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-size: 30rem;
+    font-weight: bold;
+}
+ 
+ 
+.hero-section > .nav > ul {
+    display: inline-flex;
+    list-style: none;
+    gap: 20px;
+    font-size: 1.5rem;
+    margin: 0;
+    padding: 0;
+}
+ 
+.hero-section > .nav > ul > li > a {
+    text-decoration: none;
+    color: white;
+}
+ 
+.hero-section > .nav > ul > li > a:hover {
+    color: var(--green-light);
+}
+ 
+.hero-section > .nav > ul > li > a::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 2px;
+    background: green;
+}
+ 
+.hero-section > .nav > ul > li > a:hover::after {
+    width: 100%;
+    transition: width 0.3s;
+}
+ 
+/* Hamburger button: hidden on desktop */
+.hero-section > .nav > .menu-toggle {
+    display: none;
+}
+ 
+
+
+/* Hamburger button: hidden on laptops/desktops */
+.hero-section > .nav > .nav-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+    position: relative;
+    z-index: 1100;            /* stays above the sliding menu */
+    padding: 0 20px;
+}
+
+/* Tablets and phones */
+@media (max-width: 3000px) {
+
+    .hero-section > .nav {
+        align-items: center;
+    }
+
+    .hero-section > .nav > .logo {
+        font-size: 22px;
+        padding-left: 15px;
+    }
+
+    .hero-section > .nav > .logo > img {
+        width: 140px;
+        height: 40px;
+    }
+
+    .hero-section > .nav > .nav-menu-btn {
+        display: flex;
+    }
+
+    /* The ul becomes a slide-in panel */
+    .hero-section > .nav > ul {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100vh;
+        width: 100%;
+        max-width: 300px;
+        background: rgba(0, 0, 0, 0.95);
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 30px;
+        padding-top: 100px;
+        margin: 0;
+        transform: translateX(100%);   /* hidden off-screen */
+        transition: transform 0.4s ease;
+        z-index: 1050;
+    }
+
+    /* Menu open */
+    .hero-section > .nav > ul.active {
+        transform: translateX(0);      /* slides in */
+    }
+}
+
+
